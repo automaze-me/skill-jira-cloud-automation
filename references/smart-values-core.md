@@ -88,6 +88,8 @@ Sub-properties available on any custom field: `.id`, `.name` (visible label), `.
 
 Notable sub-objects: `.comments`, `.components`, `.fixVersions`, `.versions`, `.watchers`, `.parent`, `.epic`, `.security`, `.timetracking`, `.properties`, `.url`, `.affectedServices`, `.Request Type` (JSM), `.latest`.
 
+**Which request type a JSM request has:** `{{issue.customfield_<n>.requestType.id}}`, where `customfield_<n>` is the site's Request Type field (`com.atlassian.servicedesk:vp-origin`, often `customfield_10010`; read the id from `GET /rest/api/3/field`). It renders the request type's id under *Work item created*, also for a request raised through `POST /rest/servicedeskapi/request`; an If/else on `jira.comparator.condition` `EQUALS "<id>"` per request type routed each request right (run, 2026-11). The id survives a rename of the request type, its name does not. `.requestType.name` is the usual alternative (not tested here).
+
 **How a JSM request came in:** `{{issue.properties."request.channel.type".value}}`, the work item property `request.channel.type`. Read back over REST (2026-11): `jira` for a work item created as an agent (agent view or `POST /rest/api/3/issue`), `api` for one raised through `POST /rest/servicedeskapi/request` on behalf of a customer. Portal and email requests presumably give `portal` and `email`; not read yet. A condition `{{issue.properties."request.channel.type".value}}` equals `jira` under *Work item created* passed the agent-created item and stopped the one raised through the service desk API (run, 2026-11). That tells an agent's "raise on behalf" mistake from a real customer request.
 
 ### `{{lookupIssues}}`
