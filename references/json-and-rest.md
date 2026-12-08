@@ -288,6 +288,8 @@ Payload shape is configurable — `issue-data-jira-format-payload-for-send-web-r
 {{#webResponses}}{{someValue.childValue}}{{/}}
 ```
 
+**Picking one element out of a list in the response by a property:** iterate and filter inline, e.g. `{{#webResponse.body.data.first.custom_fields}}{{#if(equals(gid, "1198737172909449"))}}{{enum_value.name}}{{/}}{{/}}` renders only that element's value; inside the section, the element's own properties (`gid`, `enum_value.name`) are read by bare name. Stored with **Create variable** and compared with `equals` in an If/else, it drove transitions correctly (run, 2026-12).
+
 Paged Jira REST responses (`{size, start, limit, values[]}`) work well with `.size` for existence checks and `{{…values.id}}` to flatten a list of IDs for a "does not contain" comparison.
 
 ### Guarding a call
