@@ -48,7 +48,7 @@ Atlassian documents the endpoints but not the shape of each component's `value`,
 | `jira.issue.event.trigger:commented` | 1 | `{"eventTypes": ["PRIMARY_ACTION"], "eventFilters": ["ari:cloud:jira:<cloudId>:project/<projectId>"]}` |
 | `jira.issue.event.trigger:created` | 1 | `{"eventKey": "jira:issue_created", "issueEvent": "issue_created", "eventFilters": ["ari:cloud:jira:<cloudId>:project/<projectId>"]}` |
 
-**Trigger conditions.** The trigger object has its own `conditions` array, which the editor shows inside the trigger node. Filter on the triggering work item's fields there, instead of in a separate condition step:
+**Trigger conditions.** The trigger object has its own `conditions` array, which the editor shows inside the trigger node. Put every condition that comes before the first action there, instead of in a condition step of its own: inside the trigger it adds no step to the bill (SKILL.md, "Rule JSON", point 1).
 
 ```json
 "trigger": {
@@ -63,7 +63,7 @@ Atlassian documents the endpoints but not the shape of each component's `value`,
 }
 ```
 
-Written by the editor (read back, 9 Nov 2026). Several entries in the array must all hold. The `jira.issue.condition` variants in the next table work here too.
+Written by the editor (read back, 9 Nov 2026). Several entries in the array must all hold. The `jira.issue.condition` variants in the next table work here too, and so do `jira.comparator.condition`, `jira.user.condition` and `jira.jql.condition` with the `value` the table gives them: a rule whose three condition steps were moved into a Work item commented trigger in the editor read back that way (2026-12). The editor wrote the user condition's one-entry `operator` as `"OR"`. A rule kept as JSON in a repository then differs from the live one; copy the new shape back before the next push, or a script that rewrites differing rules undoes the move.
 
 ### Conditions and If/else
 
