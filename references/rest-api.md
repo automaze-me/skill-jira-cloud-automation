@@ -63,7 +63,7 @@ Atlassian documents the endpoints but not the shape of each component's `value`,
 }
 ```
 
-Written by the editor (read back, 9 Nov 2026). Several entries in the array must all hold. The `jira.issue.condition` variants in the next table work here too, and so do `jira.comparator.condition`, `jira.user.condition` and `jira.jql.condition` with the `value` the table gives them: a rule whose three condition steps were moved into a Work item commented trigger in the editor read back that way (2026-12). The editor wrote the user condition's one-entry `operator` as `"OR"`. A rule kept as JSON in a repository then differs from the live one; copy the new shape back before the next push, or a script that rewrites differing rules undoes the move.
+Written by the editor (read back, 9 Nov 2026). Several entries in the array must all hold. The `jira.issue.condition` variants in the next table work here too, and so do `jira.comparator.condition`, `jira.user.condition` and `jira.jql.condition` with the `value` the table gives them: a rule whose three condition steps were moved into a Work item commented trigger in the editor read back that way, and the API takes them there on Field value changed and Work item created triggers too and reads them back unchanged (2026-12). The editor wrote the user condition's one-entry `operator` as `"OR"`. A rule kept as JSON in a repository then differs from the live one; copy the new shape back before the next push, or a script that rewrites differing rules undoes the move.
 
 ### Conditions and If/else
 
